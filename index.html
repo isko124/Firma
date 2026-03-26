@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>ЧистотаПро | Профессиональный клининг в Бишкеке</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e2f;
+            background-color: #fff;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, #1e4a2f 0%, #0f2b1a 100%);
+            color: white;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 28px;
+            letter-spacing: 1px;
+        }
+
+        .logo p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .contact-header {
+            text-align: right;
+        }
+
+        .phone {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ffd966;
+            text-decoration: none;
+        }
+
+        .phone:hover {
+            text-decoration: underline;
+        }
+
+        .call-btn {
+            background: #ff8c42;
+            padding: 10px 20px;
+            border-radius: 30px;
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 5px;
+            transition: background 0.3s;
+        }
+
+        .call-btn:hover {
+            background: #e6731f;
+        }
+
+        /* Герой-блок */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn-primary {
+            background: #ff8c42;
+            color: white;
+            padding: 14px 40px;
+            font-size: 18px;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s, background 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: #e6731f;
+            transform: scale(1.02);
+        }
+
+        /* Преимущества */
+        .features {
+            padding: 60px 0;
+            background: #f9faf8;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #1e4a2f;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 16px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 10px;
+            color: #2c5e2a;
+        }
+
+        /* Услуги */
+        .services {
+            padding: 60px 0;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #e0e7e0;
+            border-radius: 20px;
+            padding: 25px;
+            transition: 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: #ff8c42;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .service-title {
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #1e4a2f;
+        }
+
+        .service-price {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff8c42;
+            margin: 15px 0;
+        }
+
+        .service-desc {
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .service-btn {
+            background: #2c5e2a;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .service-btn:hover {
+            background: #1e4a2f;
+        }
+
+        /* Форма */
+        .form-section {
+            background: #eef3ec;
+            padding: 60px 0;
+        }
+
+        .form-box {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 35px;
+            border-radius: 28px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1px solid #ccc;
+            border-radius: 40px;
+            font-size: 16px;
+            font-family: inherit;
+        }
+
+        textarea {
+            border-radius: 20px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: #ff8c42;
+            width: 100%;
+            padding: 14px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 40px;
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: #e6731f;
+        }
+
+        /* Контакты */
+        .contacts {
+            padding: 50px 0;
+            background: #2c3e2f;
+            color: white;
+        }
+
+        .contacts-flex {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+
+        .contact-info p {
+            margin: 12px 0;
+            font-size: 18px;
+        }
+
+        .contact-info a {
+            color: #ffd966;
+            text-decoration: none;
+        }
+
+        .social a {
+            color: white;
+            margin-right: 20px;
+            font-size: 20px;
+            text-decoration: none;
+        }
+
+        footer {
+            background: #1a2a1c;
+            text-align: center;
+            padding: 20px;
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 28px;
+            }
+            .hero p {
+                font-size: 16px;
+            }
+            .header-flex {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contact-header {
+                text-align: center;
+            }
+            .phone {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container header-flex">
+<div class="logo">
+    <h1>
+        <img src="Gemini_Generated_Image_su3degsu3degsu3d.png" alt="" style="height: 35px; vertical-align: middle; margin-right: 10px;">
+        ЧистотаПро
+    </h1>
+    <p>Клининг в Бишкеке с гарантией качества</p>
+</div>
+        <div class="contact-header">
+            <a href="tel:+996700123456" class="phone">+996 (700) 12-34-56</a>
+            <br>
+            <a href="#order-form" class="call-btn">Заказать звонок</a>
+        </div>
+    </div>
+</header>
+
+<section class="hero">
+    <div class="container">
+        <h1>Идеальная чистота за 1 час</h1>
+        <p>Профессиональная уборка квартир, домов и офисов. Работаем с 8:00 до 22:00. Выезд мастера бесплатно.</p>
+        <button class="btn-primary" onclick="document.getElementById('order-form').scrollIntoView({behavior: 'smooth'});">Получить скидку 20%</button>
+    </div>
+</section>
+
+<section class="features">
+    <div class="container">
+        <h2 class="section-title">Почему выбирают нас</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🧼</div>
+                <h3>Эко-средства</h3>
+                <p>Безопасная химия для детей и аллергиков. Гипоаллергенно.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⏱️</div>
+                <h3>Быстрый выезд</h3>
+                <p>Приедем за 1 час после заявки. Работаем без выходных.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Гарантия 14 дней</h3>
+                <p>Если что-то не устроит — переделаем бесплатно.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🛡️</div>
+                <h3>Страховка имущества</h3>
+                <p>Ваши вещи под контролем мастера</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="services">
+    <div class="container">
+        <h2 class="section-title">Наши услуги и цены</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-title">Генеральная уборка</div>
+                <div class="service-price">30 сом на м2</div>
+                <div class="service-desc">Моем окна, плинтуса, люстры, сантехнику, кухню. Полная уборка всей квартиры.</div>
+                <button class="service-btn" onclick="setOrder('Генеральная уборка')">Заказать</button>
+            </div>
+            <div class="service-card">
+                <div class="service-title">Поддерживающая уборка</div>
+                <div class="service-price">25 сом на м2</div>
+                <div class="service-desc">Влажная уборка, вытирание пыли, мытье полов, чистка кухни и санузлов.</div>
+                <button class="service-btn" onclick="setOrder('Поддерживающая уборка')">Заказать</button>
+            </div>
+            <div class="service-card">
+                <div class="service-title">Уборка после ремонта</div>
+                <div class="service-price">50 сом на м2</div>
+                <div class="service-desc">Промышленный пылесос, удаление строительной пыли, клея, пены. Готово к заезду.</div>
+                <button class="service-btn" onclick="setOrder('Уборка после ремонта')">Заказать</button>
+            </div>
+            <div class="service-card">
+                <div class="service-title">Химчистка мебели</div>
+                <div class="service-price">от 500 сом за каждую мебель</div>
+                <div class="service-desc">Диваны, кресла, ковры. Выведение пятен, дезинфекция, удаление запахов.</div>
+                <button class="service-btn" onclick="setOrder('Химчистка мебели')">Заказать</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="order-form" class="form-section">
+    <div class="container">
+        <div class="form-box">
+            <h2 style="text-align:center; margin-bottom: 25px; color:#1e4a2f;">Оставьте заявку</h2>
+            <p style="text-align:center; margin-bottom: 20px;">Мы перезвоним за 5 минут и рассчитаем стоимость</p>
+            <form id="cleanForm" action="#" method="post">
+                <div class="form-group">
+                    <input type="text" id="name" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" placeholder="Номер телефона" required>
+                </div>
+                <div class="form-group">
+                    <select id="serviceSelect">
+                        <option value="Генеральная уборка">Генеральная уборка</option>
+                        <option value="Поддерживающая уборка">Поддерживающая уборка</option>
+                        <option value="Уборка после ремонта">Уборка после ремонта</option>
+                        <option value="Химчистка мебели">Химчистка мебели</option>
+                        <option value="Другое">Другое (уточню по телефону)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <textarea rows="3" placeholder="Комментарий (площадь, особенности, дата)" id="comment"></textarea>
+                </div>
+                <button type="submit" class="submit-btn">Отправить заявку →</button>
+            </form>
+            <p style="font-size:12px; text-align:center; margin-top:15px;">Нажимая на кнопку, вы соглашаетесь с обработкой данных</p>
+        </div>
+    </div>
+</section>
+
+<section class="contacts">
+    <div class="container contacts-flex">
+        <div class="contact-info">
+            <h3>Контакты</h3>
+            <p>📞 <a href="tel:+996700123456">+996 (700) 12-34-56</a></p>
+            <p>📱 WhatsApp: <a href="https://wa.me/996700123456">+996 700 12 34 56</a></p>
+            <p>📍 Бишкек, ул. Киевская 100 (офис 5)</p>
+            <p>⏰ Ежедневно: 08:00 – 22:00</p>
+        </div>
+        <div class="contact-info">
+            <h3>Реквизиты</h3>
+            <p>ИП «ЧистотаПро»</p>
+            <p>ИНН: 01234567890123</p>
+        </div>
+        <div class="social">
+            <h3>Мы в соцсетях</h3>
+            <a href="#">Instagram</a>
+            <a href="#">Telegram</a>
+            <a href="#">TikTok</a>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <div class="container">
+        <p>© 2025 ЧистотаПро — профессиональный клининг в Бишкеке. Все права защищены.</p>
+    </div>
+</footer>
+
+<script>
+    // Функция для подстановки услуги из карточки
+    function setOrder(serviceName) {
+        const selectElem = document.getElementById('serviceSelect');
+        if(selectElem) {
+            for(let i=0; i<selectElem.options.length; i++) {
+                if(selectElem.options[i].value === serviceName) {
+                    selectElem.selectedIndex = i;
+                    break;
+                }
+            }
+        }
+        // Плавный скролл к форме
+        document.getElementById('order-form').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Обработка отправки формы (имитация)
+    const form = document.getElementById('cleanForm');
+    if(form) {
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            if(!name || !phone) {
+                alert('Пожалуйста, заполните имя и телефон');
+                return;
+            }
+            // Здесь можно отправить данные на сервер через fetch
+            alert('Спасибо! Мы свяжемся с вами в ближайшее время.');
+            form.reset();
+        });
+    }
+</script>
+</body>
+</html>
